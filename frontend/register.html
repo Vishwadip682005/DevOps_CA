@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khatabook Mini - Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100 flex flex-col">
+<header class="bg-indigo-600 text-white">
+    <div class="max-w-5xl mx-auto flex items-center justify-between py-4 px-4">
+        <h1 class="text-xl font-bold tracking-wide">Khatabook Mini</h1>
+        <nav class="space-x-4 text-sm">
+            <a href="index.html" class="hover:underline">Login</a>
+            <a href="register.html" class="font-semibold underline">Register</a>
+        </nav>
+    </div>
+</header>
+
+<main class="flex-1 flex items-center justify-center px-4">
+    <div class="w-full max-w-md bg-white shadow-md rounded-lg p-6">
+        <h2 class="text-xl font-semibold text-slate-800 mb-4 text-center">Create Account</h2>
+
+        <div id="register-message" class="mb-3 text-sm"></div>
+
+        <form id="register-form" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Name</label>
+                <input type="text" id="register-name" required
+                       class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+                <input type="email" id="register-email" required
+                       class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+                <input type="password" id="register-password" required
+                       class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <button type="submit"
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold py-2 rounded-md transition">
+                Register
+            </button>
+        </form>
+
+        <p class="mt-4 text-xs text-slate-500 text-center">
+            Already have an account?
+            <a href="index.html" class="text-indigo-600 font-semibold hover:underline">Login</a>
+        </p>
+    </div>
+</main>
+
+<footer class="bg-slate-900 text-slate-400 text-xs py-3">
+    <div class="max-w-5xl mx-auto px-4 flex justify-between">
+        <span>Khatabook Mini &copy; 2025</span>
+        <a href="index.html" class="hover:text-white">Go to Login</a>
+    </div>
+</footer>
+
+<script src="js/auth.js"></script>
+</body>
+</html>
+
+
