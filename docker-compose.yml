@@ -1,0 +1,67 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: khatabook-mysql-v2
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: "Vishu@682005"
+      MYSQL_DATABASE: "khatabook"
+    command: ["--default-authentication-plugin=mysql_native_password"]
+    networks:
+      - khatabook-net
+
+  backend:
+    build:
+      context: ./backend
+    image: khatabook-backend-v2
+    container_name: khatabook-backend-v2
+    restart: unless-stopped
+    environment:
+      DB_HOST: "mysql"
+      DB_NAME: "khatabook"
+      DB_USER: "root"
+      DB_PASSWORD: "Vishu@682005"
+      JWT_SECRET: "MyVerySecretJwtKeyForKhatabook1234567890MyVerySecretJwtKey"
+      JWT_EXPIRATION_MS: "86400000"
+    depends_on:
+      - mysql
+    ports:
+      - "8080:8080"
+    networks:
+      - khatabook-net
+
+  frontend:
+    build:
+      context: ./frontend
+    image: khatabook-frontend-v2
+    container_name: khatabook-frontend-v2
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8081:80"
+    networks:
+      - khatabook-net
+
+  frontend-react:
+    build:
+      context: ./frontend-react
+    image: khatabook-frontend-react-v2
+    container_name: khatabook-frontend-react-v2
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8082:80"
+    environment:
+      - REACT_APP_API_BASE=http://localhost:8080
+    networks:
+      - khatabook-net
+
+networks:
+  khatabook-net:
+    driver: bridge
+
+

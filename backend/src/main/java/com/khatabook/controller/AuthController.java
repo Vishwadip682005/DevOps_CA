@@ -33,6 +33,11 @@ public class AuthController {
         return ResponseEntity.ok("User registered successfully");
     }
 
+    @GetMapping("/hello")
+    public String sayHello() {
+        return "Hello World from Spring Boot!";
+    }
+
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody AuthRequest request) {
         try {

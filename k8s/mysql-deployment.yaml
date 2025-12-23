@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: khatabook-mysql
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: khatabook-mysql
+  template:
+    metadata:
+      labels:
+        app: khatabook-mysql
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              value: "Vishu@682005"
+            - name: MYSQL_DATABASE
+              value: "khatabook"
+          ports:
+            - containerPort: 3306
+          args:
+            - "--default-authentication-plugin=mysql_native_password"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+spec:
+  type: ClusterIP
+  selector:
+    app: khatabook-mysql
+  ports:
+    - port: 3306
+      targetPort: 3306
+
+
